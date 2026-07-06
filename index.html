@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Kitty Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Toggle music">
+    <span class="music-icon">&#9834;</span>
+    <span id="musicLabel">Music Off</span>
+  </button>
+
+  <main>
+    <section class="welcome-screen" id="welcome">
+      <div class="welcome-content">
+        <p class="tiny-label">A pastel wish delivery</p>
+        <h1 id="birthdayTitle">Happy 20th Birthday, [Name]!</h1>
+
+        <div class="kitty-stage" aria-label="Cute Hello Kitty inspired character waving">
+          <div class="kitty">
+            <div class="kitty-ear ear-left"></div>
+            <div class="kitty-ear ear-right"></div>
+            <div class="kitty-head">
+              <div class="bow">
+                <span></span><span></span><i></i>
+              </div>
+              <div class="eye eye-left"></div>
+              <div class="eye eye-right"></div>
+              <div class="nose"></div>
+              <div class="whisker whisker-left top"></div>
+              <div class="whisker whisker-left middle"></div>
+              <div class="whisker whisker-left bottom"></div>
+              <div class="whisker whisker-right top"></div>
+              <div class="whisker whisker-right middle"></div>
+              <div class="whisker whisker-right bottom"></div>
+            </div>
+            <div class="kitty-body">
+              <div class="paw paw-left"></div>
+              <div class="paw paw-right waving"></div>
+              <div class="dress-bow"></div>
+            </div>
+          </div>
+        </div>
+
+        <a class="scroll-button" href="#cakeSection">See the Cake</a>
+      </div>
+    </section>
+
+    <section class="cake-section" id="cakeSection">
+      <div class="section-heading">
+        <p class="tiny-label">Two sweet lights, one lovely wish</p>
+        <h2>An elegant Hello Kitty cake waits for your wish</h2>
+      </div>
+
+      <div class="cake-scene" id="cakeScene">
+        <div class="decor decor-left">
+          <span class="mini-kitty"></span>
+          <span class="heart">&#9829;</span>
+          <span class="star">&#10022;</span>
+        </div>
+
+        <div class="cake-wrap" id="cakeWrap">
+          <div class="candles" id="candles" aria-label="2 decorative birthday candles"></div>
+          <div class="cake realistic-cake" aria-label="Elegant Hello Kitty themed birthday cake">
+            <div class="cake-top">
+              <span class="frosting-rose rose-one"></span>
+              <span class="frosting-rose rose-two"></span>
+              <span class="cake-top-bow"></span>
+            </div>
+            <div class="cake-tier tier-one">
+              <div class="frosting-drip drip-one"></div>
+              <div class="frosting-drip drip-two"></div>
+              <div class="frosting-drip drip-three"></div>
+              <span class="kitty-face"></span>
+              <span class="cake-heart">&#9829;</span>
+              <span class="cake-star">&#10022;</span>
+              <span class="pearl p1"></span>
+              <span class="pearl p2"></span>
+              <span class="pearl p3"></span>
+            </div>
+            <div class="cake-tier tier-two">
+              <span class="cake-bow"></span>
+              <span class="satin-line"></span>
+              <span class="pearl p4"></span>
+              <span class="pearl p5"></span>
+              <span class="pearl p6"></span>
+            </div>
+            <div class="plate"></div>
+          </div>
+        </div>
+
+        <div class="decor decor-right">
+          <span class="star">&#10023;</span>
+          <span class="heart">&#9829;</span>
+          <span class="mini-bow"></span>
+        </div>
+
+        <div class="wind" id="wind" aria-hidden="true"></div>
+      </div>
+
+      <button class="wish-button" id="wishButton" type="button">
+        Make a Wish &amp; Blow the Candles
+      </button>
+    </section>
+  </main>
+
+  <div class="popup-backdrop" id="popupBackdrop" aria-hidden="true">
+    <div class="birthday-popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <div class="popup-kitty">
+        <span class="popup-ear left"></span>
+        <span class="popup-ear right"></span>
+        <span class="popup-bow"></span>
+        <span class="popup-eye left"></span>
+        <span class="popup-eye right"></span>
+        <span class="popup-nose"></span>
+      </div>
+      <h2 id="popupTitle">Happy 20th Birthday, [Name]! &#127874;&#127872;</h2>
+      <p>May your day be filled with happiness, smiles, and wonderful memories!</p>
+      <button class="close-popup" id="closePopup" type="button">Close</button>
+    </div>
+  </div>
+
+  <audio id="birthdayAudio" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2c5668dacb.mp3?filename=happy-birthday-to-you-piano-version-13976.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
