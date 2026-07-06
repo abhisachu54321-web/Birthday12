@@ -3,133 +3,215 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello Kitty Birthday</title>
+  <title>Happy Birthday!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
 
-  <button class="music-toggle" id="musicToggle" type="button" aria-label="Toggle music">
-    <span class="music-icon">&#9834;</span>
-    <span id="musicLabel">Music Off</span>
-  </button>
-
-  <main>
-    <section class="welcome-screen" id="welcome">
-      <div class="welcome-content">
-        <p class="tiny-label">A pastel wish delivery</p>
-        <h1 id="birthdayTitle">Happy 20th Birthday, [Name]!</h1>
-
-        <div class="kitty-stage" aria-label="Cute Hello Kitty inspired character waving">
-          <div class="kitty">
-            <div class="kitty-ear ear-left"></div>
-            <div class="kitty-ear ear-right"></div>
-            <div class="kitty-head">
-              <div class="bow">
-                <span></span><span></span><i></i>
-              </div>
-              <div class="eye eye-left"></div>
-              <div class="eye eye-right"></div>
-              <div class="nose"></div>
-              <div class="whisker whisker-left top"></div>
-              <div class="whisker whisker-left middle"></div>
-              <div class="whisker whisker-left bottom"></div>
-              <div class="whisker whisker-right top"></div>
-              <div class="whisker whisker-right middle"></div>
-              <div class="whisker whisker-right bottom"></div>
-            </div>
-            <div class="kitty-body">
-              <div class="paw paw-left"></div>
-              <div class="paw paw-right waving"></div>
-              <div class="dress-bow"></div>
-            </div>
+  <!-- PREMIUM ENVELOPE INTRO OVERLAY -->
+  <div id="envelopeOverlay" class="envelope-overlay">
+    <div class="envelope-wrapper">
+      <div class="envelope" id="mainEnvelope">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="letter">
+          <div class="letter-content">
+            <p class="letter-label">A small gift from me...</p>
+            <h3 class="letter-heading">For You 🤍</h3>
+            <button class="open-letter-btn" id="openLetterBtn">Open</button>
           </div>
         </div>
-
-        <a class="scroll-button" href="#cakeSection">See the Cake</a>
       </div>
-    </section>
-
-    <section class="cake-section" id="cakeSection">
-      <div class="section-heading">
-        <p class="tiny-label">Two sweet lights, one lovely wish</p>
-        <h2>An elegant Hello Kitty cake waits for your wish</h2>
-      </div>
-
-      <div class="cake-scene" id="cakeScene">
-        <div class="decor decor-left">
-          <span class="mini-kitty"></span>
-          <span class="heart">&#9829;</span>
-          <span class="star">&#10022;</span>
-        </div>
-
-        <div class="cake-wrap" id="cakeWrap">
-          <div class="candles" id="candles" aria-label="2 decorative birthday candles"></div>
-          <div class="cake realistic-cake" aria-label="Elegant Hello Kitty themed birthday cake">
-            <div class="cake-top">
-              <span class="frosting-rose rose-one"></span>
-              <span class="frosting-rose rose-two"></span>
-              <span class="cake-top-bow"></span>
-            </div>
-            <div class="cake-tier tier-one">
-              <div class="frosting-drip drip-one"></div>
-              <div class="frosting-drip drip-two"></div>
-              <div class="frosting-drip drip-three"></div>
-              <span class="kitty-face"></span>
-              <span class="cake-heart">&#9829;</span>
-              <span class="cake-star">&#10022;</span>
-              <span class="pearl p1"></span>
-              <span class="pearl p2"></span>
-              <span class="pearl p3"></span>
-            </div>
-            <div class="cake-tier tier-two">
-              <span class="cake-bow"></span>
-              <span class="satin-line"></span>
-              <span class="pearl p4"></span>
-              <span class="pearl p5"></span>
-              <span class="pearl p6"></span>
-            </div>
-            <div class="plate"></div>
-          </div>
-        </div>
-
-        <div class="decor decor-right">
-          <span class="star">&#10023;</span>
-          <span class="heart">&#9829;</span>
-          <span class="mini-bow"></span>
-        </div>
-
-        <div class="wind" id="wind" aria-hidden="true"></div>
-      </div>
-
-      <button class="wish-button" id="wishButton" type="button">
-        Make a Wish &amp; Blow the Candles
-      </button>
-    </section>
-  </main>
-
-  <div class="popup-backdrop" id="popupBackdrop" aria-hidden="true">
-    <div class="birthday-popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
-      <div class="popup-kitty">
-        <span class="popup-ear left"></span>
-        <span class="popup-ear right"></span>
-        <span class="popup-bow"></span>
-        <span class="popup-eye left"></span>
-        <span class="popup-eye right"></span>
-        <span class="popup-nose"></span>
-      </div>
-      <h2 id="popupTitle">Happy 20th Birthday, [Name]! &#127874;&#127872;</h2>
-      <p>May your day be filled with happiness, smiles, and wonderful memories!</p>
-      <button class="close-popup" id="closePopup" type="button">Close</button>
     </div>
   </div>
 
-  <audio id="birthdayAudio" loop preload="auto">
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2c5668dacb.mp3?filename=happy-birthday-to-you-piano-version-13976.mp3" type="audio/mpeg">
-  </audio>
+  <!-- MAIN WEBSITE CONTENT (Fades in after envelope is opened) -->
+  <div id="mainWebsiteContent" class="main-content-hidden">
+    <div class="floating-layer" id="floatingLayer"></div>
+
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle music player">
+      <span class="music-icon">🎵</span>
+      <span id="musicLabel">Music Off</span>
+    </button>
+
+    <main>
+      <!-- WELCOME HERO SECTION -->
+      <section class="welcome-screen">
+        <div class="welcome-content">
+          <p class="tiny-label">✨ Celebrating a beautiful soul ✨</p>
+          <h1 id="birthdayTitle">Happy 20th Birthday!</h1>
+          
+          <div class="kitty-stage">
+            <div class="kitty">
+              <div class="kitty-ear ear-left"></div>
+              <div class="kitty-ear ear-right"></div>
+              <div class="kitty-head">
+                <div class="bow"><span></span><span></span><i></i></div>
+                <div class="eye eye-left"></div>
+                <div class="eye eye-right"></div>
+                <div class="nose"></div>
+                <div class="whisker top whisker-left"></div>
+                <div class="whisker middle whisker-left"></div>
+                <div class="whisker bottom whisker-left"></div>
+                <div class="whisker top whisker-right"></div>
+                <div class="whisker middle whisker-right"></div>
+                <div class="whisker bottom whisker-right"></div>
+              </div>
+              <div class="kitty-body">
+                <div class="paw paw-left"></div>
+                <div class="paw paw-right waving"></div>
+                <div class="dress-bow"></div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#cakeSection" class="scroll-button">Make a Wish ✨</a>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE CAKE & WISH SECTION -->
+      <section class="cake-section" id="cakeSection">
+        <div class="section-heading">
+          <h2>Make your 20th wish count...</h2>
+        </div>
+
+        <div class="cake-scene">
+          <div class="decor decor-left">
+            <span class="heart">♥</span>
+            <div class="mini-kitty"></div>
+            <span class="star">✦</span>
+          </div>
+
+          <div class="cake-wrap" id="cakeWrap">
+            <div class="candles" id="candles"></div>
+            <div class="cake">
+              <div class="cake-top">
+                <div class="cake-top-bow"></div>
+                <div class="frosting-rose rose-one"></div>
+                <div class="frosting-rose rose-two"></div>
+                <div class="pearl p4"></div>
+                <div class="pearl p5"></div>
+                <div class="pearl p6"></div>
+              </div>
+              <div class="frosting-drip drip-one"></div>
+              <div class="frosting-drip drip-two"></div>
+              <div class="frosting-drip drip-three"></div>
+              <div class="cake-tier tier-one">
+                <div class="kitty-face"></div>
+                <span class="cake-heart">♥</span>
+                <span class="cake-star">✦</span>
+              </div>
+              <div class="cake-tier tier-two">
+                <div class="satin-line"></div>
+                <div class="cake-bow"></div>
+                <div class="pearl p1"></div>
+                <div class="pearl p2"></div>
+                <div class="pearl p3"></div>
+              </div>
+              <div class="plate"></div>
+            </div>
+            <div class="wind" id="wind"></div>
+          </div>
+
+          <div class="decor decor-right">
+            <span class="star">✦</span>
+            <div class="mini-bow"><span></span><span></span><i></i></div>
+            <span class="heart">♥</span>
+          </div>
+        </div>
+
+        <button class="wish-button" id="wishButton">Click to Blow Out the Candles 🎂</button>
+      </section>
+
+      <!-- PREMIUM MEMORIES / WHY YOU ARE AMAZING INTERACTIVE GRID -->
+      <section class="premium-grid-section">
+        <div class="grid-heading">
+          <h2>Tap to Reveal My Favorite Things About You ✨</h2>
+          <p>A few small reminders of how amazing you are...</p>
+        </div>
+        
+        <div class="interactive-grid">
+          <!-- CARD 1 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="card-badge">01</div>
+                <span class="card-icon">🌸</span>
+                <h3>Your Energy</h3>
+              </div>
+              <div class="flip-card-back">
+                <p>You have this unmatched ability to instantly brighten up my entire day just by existing. Your laugh is easily my favorite sound in the world.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 2 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="card-badge">02</div>
+                <span class="card-icon">🤍</span>
+                <h3>Your Heart</h3>
+              </div>
+              <div class="flip-card-back">
+                <p>How deeply and genuinely you care for the people in your life is beautiful. You are incredibly kind, and it makes you shine so bright.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="card-badge">03</div>
+                <span class="card-icon">✨</span>
+                <h3>Your Smile</h3>
+              </div>
+              <div class="flip-card-back">
+                <p>It’s genuinely contagious. Whenever things get stressful or heavy, seeing you smile resets everything and makes the world feel perfect.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 4 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="card-badge">04</div>
+                <span class="card-icon">🎀</span>
+                <h3>My Favorite</h3>
+              </div>
+              <div class="flip-card-back">
+                <p>Out of all the memories and spaces in my life, my absolute favorite place to be is wherever you are standing. Happy 20th birthday, beautiful.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- CELEBRATION DIALOG POPUP -->
+    <div class="popup-backdrop" id="popupBackdrop" aria-hidden="true">
+      <div class="birthday-popup">
+        <div class="popup-kitty">
+          <div class="popup-ear left"></div>
+          <div class="popup-ear right"></div>
+          <div class="popup-bow"></div>
+          <div class="popup-eye left"></div>
+          <div class="popup-eye right"></div>
+          <div class="popup-nose"></div>
+        </div>
+        <h2 id="popupTitle">Happy Birthday!</h2>
+        <p>May your new chapter be filled with endless smiles, sweet moments, and all the love you continuously give to the world. You deserve everything perfect today and always! ✨</p>
+        <button class="close-popup" id="closePopup">Close 🤍</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="birthdayAudio" src="https://assets.mixkit.co/active_storage/sfx/2042/2042-84.wav" loop preload="auto"></audio>
 
   <script src="script.js"></script>
 </body>

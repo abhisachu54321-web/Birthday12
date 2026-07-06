@@ -1,5 +1,5 @@
 // Change this value to personalize every birthday message on the page.
-const birthdayName = "[Name]";
+const birthdayName = "Emma";
 
 const totalCandles = 2;
 const candlesEl = document.getElementById("candles");
@@ -13,18 +13,39 @@ const birthdayAudio = document.getElementById("birthdayAudio");
 const musicToggle = document.getElementById("musicToggle");
 const musicLabel = document.getElementById("musicLabel");
 
+// Premium Upgrades DOM Element references
+const openLetterBtn = document.getElementById("openLetterBtn");
+const mainEnvelope = document.getElementById("mainEnvelope");
+const envelopeOverlay = document.getElementById("envelopeOverlay");
+const mainWebsiteContent = document.getElementById("mainWebsiteContent");
+
 const popupDelayMs = 2000;
 let musicEnabled = false;
 let wishStarted = false;
 let synthContext = null;
 let synthTimers = [];
 
-// Personalize the static text once the DOM is ready.
+// Personalize static layout typography assets
 document.getElementById("birthdayTitle").textContent = `Happy 20th Birthday, ${birthdayName}!`;
-document.getElementById("popupTitle").textContent = `Happy 20th Birthday, ${birthdayName}! \u{1F382}\u{1F380}`;
-
+document.getElementById("popupTitle").textContent = `I hope you love your gift, ${birthdayName}! ✨`;
 createCandles();
 createFloatingBackground();
+setupInteractiveGrid();
+
+// PREMIUM ENVELOPE INTRO ENGAGEMENT MECHANISM
+openLetterBtn.addEventListener("click", () => {
+  mainEnvelope.classList.add("open");
+  
+  // Wait for the envelope pocket letter slide up animation to finalize, then reveal the site
+  setTimeout(() => {
+    envelopeOverlay.classList.add("fade-out");
+    mainWebsiteContent.classList.remove("main-content-hidden");
+    mainWebsiteContent.classList.add("main-content-visible");
+    
+    // Automatically initialize background sound tracking engine upon entry invitation
+    playMusic();
+  }, 1200);
+});
 
 wishButton.addEventListener("click", startBirthdayMagic);
 closePopup.addEventListener("click", closeBirthdayPopup);
@@ -42,15 +63,22 @@ musicToggle.addEventListener("click", async () => {
   }
 });
 
-// Build exactly two decorative candles for the elegant cake.
+// Setup touch handlers for premium cards to flip beautifully on mobile click
+function setupInteractiveGrid() {
+  const cards = document.querySelectorAll(".flip-card");
+  cards.forEach(card => {
+    card.addEventListener("click", () => {
+      card.classList.toggle("flipped");
+    });
+  });
+}
+
 function createCandles() {
   const candlePositions = [34, 66];
-
   for (let index = 0; index < totalCandles; index += 1) {
     const candle = document.createElement("span");
     candle.className = "candle";
     candle.dataset.index = index;
-
     candle.style.left = `${candlePositions[index]}%`;
     candle.style.height = `${92 + index * 8}px`;
     candle.style.transform = `translateX(-50%) rotate(${index === 0 ? "-4deg" : "4deg"})`;
@@ -64,10 +92,8 @@ function createCandles() {
   }
 }
 
-// Soft background decorations run for the whole page.
 function createFloatingBackground() {
   const shapes = ["\u2665", "\u2726", "\u2661", "\u2727", "\u{1F380}"];
-
   for (let index = 0; index < 26; index += 1) {
     const item = document.createElement("span");
     item.className = "floaty";
@@ -81,15 +107,11 @@ function createFloatingBackground() {
 }
 
 async function startBirthdayMagic() {
-  if (wishStarted) {
-    return;
-  }
-
+  if (wishStarted) return;
   wishStarted = true;
   wishButton.disabled = true;
   wishButton.textContent = "Your wish is on its way...";
 
-  // Ensure Audio Context is active on user click engagement
   if (synthContext && synthContext.state === "suspended") {
     await synthContext.resume();
   }
@@ -98,7 +120,6 @@ async function startBirthdayMagic() {
   playBlowingSound();
   launchMagicalWind();
   blowOutCandlesInSequence();
-
   setTimeout(showBirthdayPopup, popupDelayMs);
 }
 
@@ -110,7 +131,6 @@ async function playMusic() {
     musicLabel.textContent = "Music On";
     musicToggle.classList.add("playing");
   } catch (error) {
-    // If external hosted file fails or drops, smoothly shift to fallback procedural audio engine
     const success = startFallbackMelody();
     if (success) {
       musicEnabled = true;
@@ -131,40 +151,28 @@ function pauseMusic() {
   musicToggle.classList.remove("playing");
 }
 
-// Fallback melody engine triggers structural synthesized sequences perfectly
 function startFallbackMelody() {
   stopFallbackMelody();
-
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
-  if (!AudioEngine) {
-    musicEnabled = false;
-    musicLabel.textContent = "Music Unavailable";
-    return false;
-  }
+  if (!AudioEngine) return false;
 
   synthContext = new AudioEngine();
   const notes = [
     264, 264, 297, 264, 352, 330,
-    264, 264, 297, 264, 396, 352,
-    264, 264, 528, 440, 352, 330, 297,
-    466, 466, 440, 352, 396, 352
+    264, 264, 297, 264, 396, 352
   ];
   const lengths = [
     0.22, 0.22, 0.45, 0.45, 0.45, 0.82,
-    0.22, 0.22, 0.45, 0.45, 0.45, 0.82,
-    0.22, 0.22, 0.45, 0.45, 0.45, 0.45, 0.92,
-    0.22, 0.22, 0.45, 0.45, 0.45, 0.92
+    0.22, 0.22, 0.45, 0.45, 0.45, 0.82
   ];
   
   const playLoop = () => {
     let offset = 0;
-
     notes.forEach((frequency, index) => {
       const timer = setTimeout(() => playRingtoneNote(frequency, lengths[index]), offset * 1000);
       synthTimers.push(timer);
       offset += lengths[index] + 0.08;
     });
-
     const loopTimer = setTimeout(playLoop, offset * 1000 + 600);
     synthTimers.push(loopTimer);
   };
@@ -174,63 +182,34 @@ function startFallbackMelody() {
 }
 
 function playRingtoneNote(frequency, duration) {
-  if (!synthContext || synthContext.state === "closed") {
-    return;
-  }
-
+  if (!synthContext || synthContext.state === "closed") return;
   try {
     const oscillator = synthContext.createOscillator();
-    const echoOscillator = synthContext.createOscillator();
     const gain = synthContext.createGain();
-    const echoGain = synthContext.createGain();
-    
     oscillator.type = "square";
-    echoOscillator.type = "triangle";
     oscillator.frequency.value = frequency;
-    echoOscillator.frequency.value = frequency * 2;
-    
     gain.gain.setValueAtTime(0.0001, synthContext.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.12, synthContext.currentTime + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, synthContext.currentTime + duration);
-    
-    echoGain.gain.setValueAtTime(0.0001, synthContext.currentTime);
-    echoGain.gain.exponentialRampToValueAtTime(0.045, synthContext.currentTime + 0.04);
-    echoGain.gain.exponentialRampToValueAtTime(0.0001, synthContext.currentTime + duration * 0.8);
-    
     oscillator.connect(gain);
-    echoOscillator.connect(echoGain);
     gain.connect(synthContext.destination);
-    echoGain.connect(synthContext.destination);
-    
     oscillator.start();
-    echoOscillator.start();
     oscillator.stop(synthContext.currentTime + duration + 0.03);
-    echoOscillator.stop(synthContext.currentTime + duration + 0.03);
-  } catch (e) {
-    console.log("Audio node play interrupted safely");
-  }
+  } catch (e) {}
 }
 
 function stopFallbackMelody() {
-  synthTimers.forEach((timer) => clearTimeout(timer));
+  synthTimers.forEach(timer => clearTimeout(timer));
   synthTimers = [];
-
   if (synthContext) {
-    try {
-      synthContext.close();
-    } catch(e) {}
+    try { synthContext.close(); } catch(e) {}
     synthContext = null;
   }
 }
 
-// A soft synthetic whoosh plays only during the breeze animation.
 function playBlowingSound() {
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
-
-  if (!AudioEngine) {
-    return;
-  }
-
+  if (!AudioEngine) return;
   try {
     const context = new AudioEngine();
     const noise = context.createBufferSource();
@@ -246,8 +225,6 @@ function playBlowingSound() {
     noise.buffer = buffer;
     filter.type = "bandpass";
     filter.frequency.setValueAtTime(720, context.currentTime);
-    filter.frequency.exponentialRampToValueAtTime(1800, context.currentTime + 1.2);
-    filter.frequency.exponentialRampToValueAtTime(520, context.currentTime + 3.2);
     gain.gain.setValueAtTime(0.0001, context.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.14, context.currentTime + 0.22);
     gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 3.35);
@@ -258,22 +235,19 @@ function playBlowingSound() {
     noise.start();
     noise.stop(context.currentTime + 3.4);
     noise.addEventListener("ended", () => context.close());
-  } catch (e) {
-    console.log("Blowing engine audio skipped safely");
-  }
+  } catch (e) {}
 }
 
-// The wind ribbon moves across the scene while themed particles drift with it.
 function launchMagicalWind() {
   windEl.classList.remove("active");
   windEl.innerHTML = "";
   void windEl.offsetWidth;
   windEl.classList.add("active");
 
-  const symbols = ["\u2665", "\u2726", "\u2661", "\u2727", "\u{1F380}", "HK"];
-  const colors = ["#ff3f91", "#ffffff", "#ffe66d", "#bde7ff", "#ff95c8", "#d8c8ff"];
+  const symbols = ["\u2665", "\u2726", "\u2661", "\u2727", "\u{1F380}"];
+  const colors = ["#ff3f91", "#ffffff", "#ffe66d", "#bde7ff", "#ff95c8"];
 
-  for (let index = 0; index < 58; index += 1) {
+  for (let index = 0; index < 45; index += 1) {
     const particle = document.createElement("span");
     particle.className = "wind-particle";
     particle.textContent = symbols[index % symbols.length];
@@ -285,14 +259,12 @@ function launchMagicalWind() {
     particle.style.setProperty("--dur", `${2.6 + Math.random() * 1.8}s`);
     particle.style.setProperty("--float", `${-90 + Math.random() * 190}px`);
     document.body.appendChild(particle);
-
     particle.addEventListener("animationend", () => particle.remove());
   }
 }
 
 function blowOutCandlesInSequence() {
   const candles = [...document.querySelectorAll(".candle")];
-
   candles.forEach((candle, index) => {
     setTimeout(() => {
       candle.classList.add("out");
@@ -318,9 +290,8 @@ function showBirthdayPopup() {
 }
 
 function launchConfetti() {
-  const colors = ["#ff3f91", "#ffe66d", "#baf7e6", "#bde7ff", "#ffffff", "#d8c8ff"];
-
-  for (let index = 0; index < 120; index += 1) {
+  const colors = ["#ff3f91", "#ffe66d", "#baf7e6", "#bde7ff", "#ffffff"];
+  for (let index = 0; index < 100; index += 1) {
     const piece = document.createElement("span");
     piece.className = "confetti";
     piece.style.setProperty("--x", `${Math.random() * 100}vw`);
@@ -333,10 +304,9 @@ function launchConfetti() {
 }
 
 function launchHeartBurst() {
-  const symbols = ["\u2665", "\u2726", "\u2661", "\u2727", "\u{1F380}"];
-  const colors = ["#ff3f91", "#ffe66d", "#ffffff", "#bde7ff", "#ff95c8"];
-
-  for (let index = 0; index < 70; index += 1) {
+  const symbols = ["\u2665", "\u2726", "\u2661", "\u2727"];
+  const colors = ["#ff3f91", "#ffe66d", "#ffffff", "#bde7ff"];
+  for (let index = 0; index < 50; index += 1) {
     const burst = document.createElement("span");
     burst.className = "burst";
     burst.textContent = symbols[index % symbols.length];
